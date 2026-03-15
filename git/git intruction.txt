@@ -1,0 +1,578 @@
+That’s great 👍 since you already know Git basics, I’ll explain this in a **clear, beginner-friendly way**, step by step — especially for your **.NET + EF Core REST API project**.
+
+We’ll cover:
+
+1. ✅ Initialize Git
+2. ✅ Commit (what is commit / checkpoint)
+3. ✅ Push to GitHub
+4. ✅ main vs master
+5. ✅ Branches
+6. ✅ Good practice for .NET projects
+
+---
+
+# 🔹 1️⃣ What is a Commit? (Checkpoint)
+
+Think of a **commit** like a **save point in a game** 🎮
+
+Every commit:
+
+* Saves your current code
+* Has a message explaining what changed
+* Lets you go back later if something breaks
+
+Example commit messages:
+
+```
+Initial project setup
+Added User model and DbContext
+Implemented GET API for users
+Fixed EF Core migration issue
+```
+
+---
+
+# 🔹 2️⃣ First Time: Push Your .NET Project to GitHub
+
+## ✅ Step 1: Create Repository on GitHub
+
+1. Go to GitHub
+2. Click **New Repository**
+3. Name it (example: `MyRestApi`)
+4. Choose Public or Private
+5. **Do NOT initialize with README** (important if project already exists locally)
+6. Click Create
+
+---
+
+## ✅ Step 2: Open Terminal in Your Project Folder
+
+Go inside your .NET project folder:
+
+```
+cd path-to-your-project
+```
+
+---
+
+## ✅ Step 3: Initialize Git (Only Once)
+
+```
+git init
+```
+
+This creates a hidden `.git` folder (Git starts tracking your project).
+
+---
+
+## ✅ Step 4: Add Files to Staging Area
+
+```
+git add .
+```
+
+`git add .` means:
+👉 "Prepare all files to be committed"
+
+---
+
+## ✅ Step 5: Commit (Create First Checkpoint)
+
+```
+git commit -m "Initial .NET REST API project setup"
+```
+
+Now your first checkpoint is created ✅
+
+---
+
+## 🔹 3️⃣ main vs master
+
+Older Git versions used:
+
+```
+master
+```
+
+Modern Git uses:
+
+```
+main
+```
+
+To rename your branch to main (recommended):
+
+```
+git branch -M main
+```
+
+---
+
+## 🔹 4️⃣ Connect Local Project to GitHub
+
+Copy the repository URL from GitHub.
+
+Then run:
+
+```
+git remote add origin https://github.com/yourusername/MyRestApi.git
+```
+
+This connects your local project to GitHub.
+
+Check connection:
+
+```
+git remote -v
+```
+
+---
+
+## 🔹 5️⃣ Push to GitHub
+
+Now push your code:
+
+```
+git push -u origin main
+```
+
+Explanation:
+
+* `push` → upload code
+* `origin` → GitHub repo
+* `main` → branch name
+* `-u` → sets default upstream (so next time just `git push` works)
+
+---
+
+# 🎉 Done! Your project is now on GitHub.
+
+---
+
+# 🔹 6️⃣ After This (Daily Workflow)
+
+Whenever you make changes:
+
+### Step 1: Check changes
+
+```
+git status
+```
+
+### Step 2: Add changes
+
+```
+git add .
+```
+
+### Step 3: Commit
+
+```
+git commit -m "Added POST endpoint for Products"
+```
+
+### Step 4: Push
+
+```
+git push
+```
+
+---
+
+# 🔹 7️⃣ Branches (Very Important)
+
+Think of branches like **parallel versions of your project**.
+
+Example:
+
+* `main` → stable version
+* `feature-login`
+* `feature-payment`
+* `bugfix-user-api`
+
+---
+
+## ✅ Create New Branch
+
+```
+git checkout -b feature-user-api
+```
+
+Now you’re working safely without breaking main.
+
+---
+
+## ✅ Switch Branch
+
+```
+git checkout main
+```
+
+---
+
+## ✅ Merge Branch into Main
+
+After finishing feature:
+
+```
+git checkout main
+git merge feature-user-api
+```
+
+Then push:
+
+```
+git push
+```
+
+---
+
+# 🔹 8️⃣ Very Important for .NET Projects → .gitignore
+
+You should NOT push:
+
+* `bin/`
+* `obj/`
+* `appsettings.Development.json` (if contains secrets)
+
+Create a `.gitignore` file (if not already exists).
+
+For .NET, you can generate it from GitHub or use:
+
+```
+dotnet new gitignore
+```
+
+---
+
+# 🔹 9️⃣ EF Core Migrations
+
+Migrations folder SHOULD be pushed to GitHub.
+
+But do NOT push:
+
+* database files
+* local SQL Server files
+
+---
+
+# 🔹 🔥 Professional Workflow (What Real Developers Do)
+
+1. Always create branch for new feature
+2. Commit frequently (small commits)
+3. Write clear commit messages
+4. Push daily
+5. Never work directly on main in big projects
+
+---
+
+# 🔹 🔎 Quick Summary
+
+| Command                | What it Does         |
+| ---------------------- | -------------------- |
+| `git init`             | Start git in project |
+| `git add .`            | Stage files          |
+| `git commit -m ""`     | Save checkpoint      |
+| `git push`             | Upload to GitHub     |
+| `git checkout -b name` | Create branch        |
+| `git merge name`       | Merge branch         |
+
+---
+
+If you want, I can also explain:
+
+* 🔁 How to clone project on another PC
+* 🤝 How teams collaborate
+* ⚔️ How to fix merge conflicts
+* 🧠 Clean commit strategy for backend developers
+* 🚀 Proper Git workflow for production APIs
+
+Tell me what you want next 👌
+
+
+Very good question 👌 — this is something every developer faces.
+
+Let’s understand it clearly and safely.
+
+---
+
+# 🧠 Situation
+
+You created a branch:
+
+```
+feature-payment
+```
+
+You made changes… but now it’s broken 😅
+You want to go back to the working branch:
+
+```
+main
+```
+
+---
+
+# ✅ 1️⃣ How To Switch Back To `main`
+
+Just run:
+
+```bash
+git checkout main
+```
+
+OR (newer Git way):
+
+```bash
+git switch main
+```
+
+---
+
+# 🔎 2️⃣ Will My Local Folder Be Replaced?
+
+👉 **YES — but only tracked files.**
+
+When you switch branches:
+
+* Git replaces files with the version stored in that branch.
+* Your working directory becomes exactly how `main` was at its last commit.
+
+Think of branches like **parallel folders inside Git**.
+
+When you switch:
+
+> Git removes feature branch changes and restores main’s files.
+
+---
+
+# ⚠️ 3️⃣ Important: What If You Have Uncommitted Changes?
+
+If you modified files but didn’t commit them:
+
+### Case A: Changes don’t conflict
+
+Git may allow switching.
+
+### Case B: Changes conflict
+
+Git will stop you and show:
+
+```
+Please commit or stash your changes before switching branches.
+```
+
+---
+
+# 🔥 4️⃣ Safe Ways To Switch
+
+## ✅ Option 1 — Commit First (Recommended)
+
+If you might need changes later:
+
+```bash
+git add .
+git commit -m "Work in progress on payment feature"
+git switch main
+```
+
+Safe ✔
+
+---
+
+## ✅ Option 2 — Discard Changes Completely
+
+If branch is garbage and you don’t care:
+
+```bash
+git reset --hard
+git switch main
+```
+
+⚠️ This deletes uncommitted changes permanently.
+
+---
+
+## ✅ Option 3 — Temporarily Save Using Stash
+
+If you're unsure:
+
+```bash
+git stash
+git switch main
+```
+
+Later you can restore:
+
+```bash
+git stash pop
+```
+
+Stash = temporary storage box 📦
+
+---
+
+# 🎯 5️⃣ What Happens to the Feature Branch?
+
+Nothing is deleted.
+
+It still exists.
+
+You can go back anytime:
+
+```bash
+git switch feature-payment
+```
+
+---
+
+# 🗑 6️⃣ If You Want To Delete That Broken Branch
+
+After switching to main:
+
+```bash
+git branch -d feature-payment
+```
+
+If Git says it’s not merged and refuses:
+
+```bash
+git branch -D feature-payment
+```
+
+`-D` = force delete
+
+---
+
+# 🧪 Real Example (Step-by-Step)
+
+```
+main → working
+feature-payment → broken
+```
+
+You do:
+
+```bash
+git switch main
+```
+
+Now:
+
+✔ Your folder becomes working version
+✔ feature branch still exists
+✔ Nothing is lost unless you used reset --hard
+
+---
+
+# 🏗 Visual Understanding
+
+Think of it like:
+
+```
+main branch
+    |
+    |-- controller.cs (working)
+    |-- service.cs (working)
+
+feature-payment branch
+    |
+    |-- controller.cs (broken)
+    |-- service.cs (modified)
+```
+
+Switching branch replaces the files in your folder with the version from that branch.
+
+---
+
+# 🚀 Pro Developer Tip
+
+Before switching, always check:
+
+```bash
+git status
+```
+
+It tells you:
+
+* Modified files
+* Untracked files
+* Safe to switch or not
+
+---
+
+# 🧠 Golden Rule
+
+| Situation               | What To Do      |
+| ----------------------- | --------------- |
+| Want to keep changes    | Commit          |
+| Not sure                | Stash           |
+| Don’t care              | Reset --hard    |
+| Just switching normally | git switch main |
+
+---
+
+If you want, I can next explain:
+
+* 💥 What exactly happens during merge conflicts
+* 🔄 How Git internally stores branches
+* 🏢 How real companies manage main/dev/feature branches
+* 🧩 Best branch strategy for .NET API projects
+
+Tell me what you want to master next 😎
+
+
+
+
+
+
+🔹 Option A — If You Have NOT Committed Yet
+1️⃣ Create new branch
+git checkout -b feature-auth
+
+Now you are inside feature-auth.
+
+2️⃣ Add changes
+git add .
+3️⃣ Commit
+git commit -m "feat(auth): implemented user register and login endpoints with JWT"
+4️⃣ Push branch
+git push -u origin feature-auth
+
+Done ✅
+
+
+
+🔥 Step 3 — Merge Into Main (After Testing)
+
+Switch to main:
+
+git checkout main
+
+Pull latest:
+
+git pull
+
+Merge feature branch:
+
+git merge feature-auth
+
+Push:
+
+git push
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

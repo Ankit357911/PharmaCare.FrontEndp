@@ -1,0 +1,161 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <DefaultItemExcludes>$(DefaultItemExcludes);PharmaCare.API\**</DefaultItemExcludes>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\Users\User\Desktop\project\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>3</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>CAF7A05FB5BE416AB720EE3150A79C2D62338213</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>PharmaCare_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject></StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Windows.Forms.DataVisualization" Version="1.0.0-prerelease.20110.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="adminBtnForm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="customProForm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="earnBtnForm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="mngAcc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="mngEvent.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="mngMedForm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="userProfile.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <None Include=".github\upgrades\scenarios\new-dotnet-version_107ae1\plan.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.3.1" />
+    <PackageReference Include="Google.Protobuf" Version="3.26.1" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <PackageReference Include="K4os.Compression.LZ4.Streams" Version="1.3.8" />
+    <PackageReference Include="K4os.Hash.xxHash" Version="1.0.8" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Bcl.TimeProvider" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+    <PackageReference Include="Microsoft.IdentityModel.Abstractions" Version="8.16.0" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.16.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Logging" Version="8.16.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.16.0" />
+    <PackageReference Include="MySql.Data" Version="9.0.0" />
+    <PackageReference Include="NuGet.Frameworks" Version="6.11.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.3" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="10.0.3" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.3" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />
+    <PackageReference Include="System.IO.Pipelines" Version="10.0.3" />
+    <PackageReference Include="System.Net.Http.Json" Version="10.0.3" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="10.0.3" />
+    <PackageReference Include="System.Text.Json" Version="10.0.3" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.0" />
+  </ItemGroup>
+  <ItemGroup Label="Compile items now included by globbing that were not in the original project file">
+    <Compile Remove="PharmaCare.API\pharmacareAPI\WeatherForecast.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Services\UserService.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Services\IUserService.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Services\IEventService.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Services\EventService.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Repositories\UserRepository.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Repositories\IUserRepository.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Program.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\obj\Debug\net10.0\pharmacareAPI.MvcApplicationPartsAssemblyInfo.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\obj\Debug\net10.0\pharmacareAPI.GlobalUsings.g.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\obj\Debug\net10.0\pharmacareAPI.AssemblyInfo.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\obj\Debug\net10.0\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\User.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\TransactionItem.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\Transaction.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\MedicineCategory.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\Medicine.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\Event.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\Earning.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Models\AccountType.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\ApplicationDbContextModelSnapshot.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260306141222_AddEvents.Designer.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260306141222_AddEvents.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260306135237_AddEarnings.Designer.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260306135237_AddEarnings.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260305143200_AddTransactionItems.Designer.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260305143200_AddTransactionItems.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260305142202_AddTransactions.Designer.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260305142202_AddTransactions.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI.Migrations\20260304144710_AddMedicineAndCategory.Designer.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260304144710_AddMedicineAndCategory.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260224145910_InitialCreate.Designer.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Migrations\20260224145910_InitialCreate.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\DTOs\RegisterUserDto.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\DTOs\OngoingEventDto.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\DTOs\LoginDto.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Data\ApplicationDbContext.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Controllers\WeatherForecastController.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Controllers\UsersController.cs" />
+    <Compile Remove="PharmaCare.API\pharmacareAPI\Controllers\EventsController.cs" />
+    <Compile Remove="PharmaCare.API1\Program.cs" />
+    <Compile Remove="PharmaCare.API1\PharmaCare.API\obj\Release\net7.0\PharmaCare.API.GlobalUsings.g.cs" />
+    <Compile Remove="PharmaCare.API1\PharmaCare.API\obj\Release\net7.0\PharmaCare.API.AssemblyInfo.cs" />
+    <Compile Remove="PharmaCare.API1\PharmaCare.API\obj\Release\net7.0\.NETCoreApp,Version=v7.0.AssemblyAttributes.cs" />
+    <Compile Remove="PharmaCare.API1\PharmaCare.API\obj\Debug\net7.0\PharmaCare.API.GlobalUsings.g.cs" />
+    <Compile Remove="PharmaCare.API1\PharmaCare.API\obj\Debug\net7.0\PharmaCare.API.AssemblyInfo.cs" />
+    <Compile Remove="PharmaCare.API1\PharmaCare.API\obj\Debug\net7.0\.NETCoreApp,Version=v7.0.AssemblyAttributes.cs" />
+  </ItemGroup>
+</Project>

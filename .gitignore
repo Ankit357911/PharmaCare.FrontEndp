@@ -1,0 +1,21 @@
+# Build folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Executables
+*.exe
+*.dll
+
+# NuGet packages
+packages/
+
+# Visual Studio cache
+.vs/
+
+# Exclude backend projects for frontend-only repository
+PharmaCare.API/
+PharmaCare.API1/
